@@ -1,0 +1,37 @@
+<h1>（自分の題名）</h1>
+<h3>新規投稿ページ</h3>
+
+<%= form_with model: @モデル名 do |f| %>
+
+  <!-- string型：自由記述の入力フォーム -->
+  <div class="field">
+    <%= f.label :カラム名, "項目名" %>
+    <%= f.text_field :カラム名, size: 30 %>
+  </div>
+
+  <!-- string型：選択式の入力フォーム -->
+  <div class="field">
+    <%= f.label :カラム名, "項目名" %>
+    <%= f.select :カラム名,
+      [["A", "A"],
+       ["B", "B"],
+       ["C", "C"]],
+      { include_blank: "選択してください" } %>
+  </div>
+
+  <!-- integer型：数字を入力するフォーム -->
+  <div class="field">
+    <%= f.label :カラム名, "項目名" %>
+    <%= f.number_field :カラム名 %>
+  </div>
+
+  <!-- text型：複数行の自由記述フォーム -->
+  <div class="field">
+    <%= f.label :カラム名, "項目名" %>
+    <%= f.text_area :カラム名, size: "30x2" %>
+  </div>
+
+  <%= f.submit "投稿する" %>
+<% end %>
+
+<%= link_to "一覧に戻る", mangakatariais_path %>

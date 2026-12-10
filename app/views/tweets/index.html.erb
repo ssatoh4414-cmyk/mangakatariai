@@ -1,0 +1,31 @@
+<h1>投稿一覧</h1>
+
+<% @tweets.each do |tweet| %>
+  <div>
+    <p><%= tweet.body %></p>
+
+    <%= link_to "詳細", tweet_path(tweet) %>
+    <%= link_to "編集", edit_tweet_path(tweet) %>
+
+    <%= button_to "削除", tweet_path(tweet),
+        method: :delete,
+        data: { turbo_confirm: "本当に削除しますか？" } %>
+  </div>
+<% end %>
+
+<%= link_to "新規投稿", new_tweet_path %>
+
+<% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+
+<% @tweets.each do |t| %>
+  <div>
+    <p>
+      投稿者：
+      <%= t.user.email %>
+    </p>
+
+    <p><%= t.body %></p>
+  </div>
+<% end %>

@@ -1,0 +1,13 @@
+<h1>新規投稿</h1>
+
+<%= form_with model: @tweet do |form| %>
+  <div>
+    <%= form.label :body, "投稿内容" %>
+    <%= form.text_area :body %>
+  </div>
+
+  <div>
+    <%= form.submit "Tweetする" %>
+  </div>
+<% end %>
+<%= link_to "診断機能はこちら", perfumes_path %>

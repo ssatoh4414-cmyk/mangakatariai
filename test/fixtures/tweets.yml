@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  goal: MyString
+  date: 2026-11-01
+  memo: MyText
+  time: 2026-11-01 22:19:47
+
+two:
+  goal: MyString
+  date: 2026-11-01
+  memo: MyText
+  time: 2026-11-01 22:19:47

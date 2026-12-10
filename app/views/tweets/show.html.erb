@@ -1,0 +1,33 @@
+<h1>投稿詳細</h1>
+
+<p>
+  <strong>投稿内容：</strong>
+  <%= @tweet.body %>
+</p>
+
+<%= link_to "編集する", edit_tweet_path(@tweet) %>
+<div class="comment-wrapper">
+  <p>コメント一覧</p>
+  <% @comments.each do |c| %>
+    <div>
+      <%= c.user.email unless c.user.blank? %>
+      <br>
+      <%= c.content %>
+    </div>
+      <br>
+  <% end %>
+
+  <% if user_signed_in? %>
+    <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
+      <%= f.text_area :content %>
+      <%= button_tag type: "submit" do %>
+        <i class="far fa-comments"></i> コメントする
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
+<%= link_to "投稿一覧に戻る", tweets_path %>
+
+<%= button_to "削除する", tweet_path(@tweet),
+    method: :delete,
+    data: { turbo_confirm: "本当に削除しますか？" } %>

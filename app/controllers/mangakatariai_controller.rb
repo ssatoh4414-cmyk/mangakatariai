@@ -1,0 +1,2 @@
+class MangakatariaiController < ApplicationController
+end

@@ -1,0 +1,2 @@
+module MangakatariaiHelper
+end
