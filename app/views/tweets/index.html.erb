@@ -6,6 +6,7 @@
   <%= link_to "新規投稿", new_tweet_path %>
   <% if user_signed_in? %>
     <%= link_to "マイページへ", user_path(current_user.id) %>
+    <%= link_to "おすすめバトル漫画診断はこちら", perfumes_path %>
   <% end %>
 </div>
 
