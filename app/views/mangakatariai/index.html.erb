@@ -1,15 +1,25 @@
-<h1>自分の題名</h1>
-<h3>一覧ページ</h3>
-<%= link_to "新規投稿へ", new_モデル名_path %>
-<div class="tweets-container">
-  <% @tweets.each do |t| %>
-    <div class="tweet">
-      <%= t.カラム名 %>
-      <%= t.カラム名 %>
-      <%= t.カラム名 %>
-    </div>
+<%= stylesheet_link_tag 'index', :media => "all" %>
+
+<h1>投稿一覧</h1>
+
+<div class="nav-links">
+  <%= link_to "新規投稿", new_tweet_path %>
+  <% if user_signed_in? %>
+    <%= link_to "マイページへ", user_path(current_user.id) %>
   <% end %>
 </div>
-<%= link_to "ログイン", tweets_path %>
-<%= link_to "新規登録", new_user_registration_path %>
-<%= button_to 'ログアウト', destroy_user_session_path, method: :delete %>
+
+<% @tweets.each do |tweet| %>
+  <div class="tweet-card">
+    <p class="tweet-body"><%= tweet.body %></p>
+    <p class="tweet-author">投稿者：<%= tweet.user.email %></p>
+
+    <div class="tweet-actions">
+      <%= link_to "詳細", tweet_path(tweet) %>
+      <%= link_to "編集", edit_tweet_path(tweet) %>
+      <%= button_to "削除", tweet_path(tweet),
+          method: :delete,
+          data: { turbo_confirm: "本当に削除しますか？" } %>
+    </div>
+  </div>
+<% end %>
