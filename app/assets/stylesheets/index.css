@@ -1,0 +1,59 @@
+/* ページ全体の余白 */
+body {
+  margin: 0;
+  padding: 24px 32px;
+  font-family: sans-serif;
+  color: #111;
+  background-color: #fff;
+}
+
+/* 見出し（「投稿一覧」や「自分のお気に入り作品」など） */
+h1 {
+  font-size: 20px;
+  font-weight: normal;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* ナビゲーションリンク（新規投稿・マイページへ） */
+.nav-links {
+  margin-bottom: 24px;
+}
+
+.nav-links a {
+  margin-right: 16px;
+  color: #111;
+}
+
+/* 画像の「作品名」ボックスのようなカード */
+.tweet-card {
+  width: 360px;
+  max-width: 100%;
+  border: 1px solid #666;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.tweet-body {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.tweet-author {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #555;
+}
+
+/* 詳細・編集・削除ボタンを横に並べる */
+.tweet-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.tweet-actions form {
+  margin: 0;
+}

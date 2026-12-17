@@ -67,6 +67,9 @@ group :test do
 end
 
 gem 'devise'
-group :production do
+
+#Database
+gem "sqlite3", ">= 2.1"
   gem 'pg'
-end
+
+gem 'sass-rails'
