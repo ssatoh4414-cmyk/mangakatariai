@@ -1,5 +1,7 @@
 <%= stylesheet_link_tag 'index', :media => "all" %>
 
+<%= link_to "語れる漫画一覧へ", mangas_path %>
+
 <h1>投稿一覧</h1>
 
 <div class="nav-links">
@@ -23,4 +25,10 @@
           data: { turbo_confirm: "本当に削除しますか？" } %>
     </div>
   </div>
+<% end %>
+
+<% if @manga %>
+  <%= link_to "この作品で新規投稿", new_manga_tweet_path(@manga[:slug]) %>
+<% else %>
+  <%= link_to "新規投稿", new_tweet_path %>
 <% end %>
