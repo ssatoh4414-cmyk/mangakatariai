@@ -1,4 +1,17 @@
 class TweetsController < ApplicationController
+  MANGA_LIST = [
+    { slug: "world-trigger", title: "ワールドトリガー" },
+    { slug: "hunter-x-hunter", title: "HUNTER×HUNTER" },
+    { slug: "bleach", title: "ブリーチ" },
+    { slug: "sakamoto-days", title: "SAKAMOTO DAYS" },
+    { slug: "jujutsu-kaisen", title: "呪術廻戦" },
+    { slug: "shingeki-no-kyojin", title: "進撃の巨人" },
+    { slug: "witch-watch", title: "WHICH WATCH" },
+    { slug: "chainsaw-man", title: "チェンソーマン" },
+    { slug: "kimetsu-no-yaiba", title: "鬼滅の刃" },
+    { slug: "kagurabachi", title: "カグラバチ" }
+  ].freeze
+
   before_action :set_manga, only: [:index, :new, :create]
 
   def index
@@ -29,14 +42,10 @@ class TweetsController < ApplicationController
   def set_manga
     return if params[:manga_id].blank?
 
-    @manga = MANGA_LIST.find { |m| m[:slug] == params[:manga_id] } # 定数化しておくと便利
+    @manga = MANGA_LIST.find { |m| m[:slug] == params[:manga_id] }
   end
 
   def tweet_params
-    params.require(:tweet).permit(:body)
+    params.require(:tweet).permit(:body, :manga_slug)
   end
-end
-
-def tweet_params
-  params.require(:tweet).permit(:body, :manga_slug)
 end
