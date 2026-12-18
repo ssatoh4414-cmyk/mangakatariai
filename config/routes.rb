@@ -10,3 +10,11 @@ Rails.application.routes.draw do
 
   root "tweets#index"
 end
+
+Rails.application.routes.draw do
+  resources :mangas, only: [:index, :show] do
+    resources :tweets, only: [:index, :new, :create]
+  end
+
+  resources :tweets # 既存の show / edit / update / destroy を維持する場合
+end
