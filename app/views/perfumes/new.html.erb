@@ -60,3 +60,504 @@
         <%= f.submit " 結果 " %>
     </div>
 <% end %>
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>バトル漫画診断（ライト層向け・5問）</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #5e6678;
+      --accent: #ff4d4f;
+      --accent-soft: #fff1f0;
+      --border: #e3e7ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e9edf5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      font-size: 19px;
+      margin: 0 0 16px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .choice-key {
+      display: inline-block;
+      width: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    .result-copy {
+      margin: 0 0 18px;
+      color: var(--text);
+    }
+
+    .section-box {
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .section-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .section-box li {
+      margin-bottom: 4px;
+    }
+
+    .sub-type {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #eef1f7;
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="eyebrow">BATTLE MANGA DIAGNOSIS</div>
+      <h1>おすすめバトル漫画診断</h1>
+      <p class="subtitle">直感で3択に答えるだけ（全5問）。</p>
+
+      <!-- 質問画面 -->
+      <div id="quiz-view">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progress-text">Q1 / 5</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <h2 id="question-title" class="question-title"></h2>
+        <div id="choices" class="choices"></div>
+      </div>
+
+      <!-- 結果画面 -->
+      <div id="result-view" class="hidden">
+        <div class="result-badge">診断結果</div>
+        <h2 id="result-title" class="result-title"></h2>
+        <p id="result-copy" class="result-copy"></p>
+
+        <div class="section-box">
+          <h3>おすすめ作品の方向性</h3>
+          <ul id="result-directions"></ul>
+        </div>
+
+        <div class="section-box">
+          <h3>診断のひとことメモ</h3>
+          <p id="result-note" style="margin: 0;"></p>
+        </div>
+
+        <p id="sub-type" class="sub-type"></p>
+
+        <div class="actions">
+          <button id="retry-btn" class="btn-primary" type="button">もう一度診断する</button>
+          <button id="copy-btn" class="btn-secondary" type="button">結果をコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TYPES = {
+      power: {
+        id: "power",
+        name: "王道展開タイプ",
+        copy: "迷ったらこれ！心を一気に晴れやかにしてくれる王道バトルがぴったり。",
+        directions: [
+          "逆境でも正面突破で切り開く王道主人公",
+          "わかりやすい必殺技・パワーアップとテンポの良い展開",
+          "読後に「明日も頑張ろう！」と思える明るさ"
+        ],
+        note: "まずは1巻から気軽に読み進めやすい作品や、アニメ化で入口がわかりやすいタイトルから触れるのがおすすめです。"
+      },
+      smart: {
+        id: "smart",
+        name: "頭脳・駆け引きタイプ",
+        copy: "力だけではない、知恵と駆け引きに惹かれる。先読みの面白さとクールなカッコよさを味わえる作品がおすすめです。",
+        directions: [
+          "状況分析や心理戦、ルールの読み合いが鍵になるバトル",
+          "冷静・クールなキャラクターや知略で切り抜ける主人公",
+          "読み進めるほど「なるほど！」と納得感がある構成"
+        ],
+        note: "能力の条件や伏線が整理されている作品を選ぶと、ライト層でも置いていかれず楽しめます。"
+      },
+      bond: {
+        id: "bond",
+        name: "チーム・共闘タイプ",
+        copy: "仲間と笑い合い、いざというときに力を合わせる姿にグッとくるあなたへ。掛け合いの楽しさと熱い共闘感が魅力の作品が合います。",
+        directions: [
+          "それぞれの得意分野や個性を活かして戦うチーム・バディもの",
+          "普段の掛け合いやコミカルなやり取りと、本気の共闘のギャップ",
+          "「一人じゃない」と背中を押されるような連帯感"
+        ],
+        note: "推しキャラ同士のコンビ感や、掛け合いのテンポに注目すると一気にハマりやすくなります。"
+      },
+      gap: {
+        id: "gap",
+        name: "ギャップ実力者タイプ",
+        copy: "キメるところはビシッと決めてくれる。普段のゆるさと本気モードのギャップがクセになる作品がぴったりです。",
+        directions: [
+          "普段はマイペース・お調子者・ゆるい雰囲気の主人公",
+          "戦闘になった瞬間の圧倒的な強さや余裕のギャップ",
+          "重すぎず、テンポよく笑える作風"
+        ],
+        note: "シリアス過多な作品に疲れているときにも相性が良く、スキマ時間でも読みやすいタイプです。"
+      },
+      drama: {
+        id: "drama",
+        name: "ドラマチックで心揺さぶる感情タイプ",
+        copy: "戦いの裏にある想いやドラマに心を動かされるあなたへ。胸が熱くなる名シーンと、読み終わったあとの深い余韻が味わえる作品がおすすめです。",
+        directions: [
+          "師弟関係、家族、過去や葛藤など人間ドラマが濃密な物語",
+          "笑いもありつつ、シリアスな山場で感情が大きく動く展開",
+          "読み終えたあとに温かい余韻や深い感動が残る作品"
+        ],
+        note: "「誰のどんな想いがぶつかるか」を意識すると、バトルシーンの説得力がより増します。"
+      },
+      dark: {
+        id: "dark",
+        name: "ダークとミステリータイプ",
+        copy: "ハラハラする緊張感や先が読めないスリルに惹かれるあなたに。独特の世界観と引き込まれるストーリーが魅力の作品が合います。",
+        directions: [
+          "予測不能な展開や、世界の謎・裏側に迫るミステリー性",
+          "シリアスで緊迫感があり、覚悟や葛藤が描かれる",
+          "一気読みしたくなる引きの強さと没入感"
+        ],
+        note: "巻数を重ねるほど世界観の輪郭が見えてくるため、休日のまとめ読みとも好相性。"
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        question: "Q1. いま一番ほしいのはどんな気分？",
+        choices: [
+          { key: "A", label: "爽快になりたい", scores: { power: 1, gap: 1 } },
+          { key: "B", label: "仲間との熱い展開で盛り上がりたい", scores: { bond: 1, drama: 1 } },
+          { key: "C", label: "ハラハラ・ドキドキや深い余韻に浸りたい", scores: { dark: 1, smart: 1 } }
+        ]
+      },
+      {
+        question: "Q2. どんな主人公に惹かれる？",
+        choices: [
+          { key: "A", label: "まっすぐで熱い、逆境に負けないタイプ", scores: { power: 2 } },
+          { key: "B", label: "普段はゆるくてマイペースだけど、決めるときは決めるタイプ", scores: { gap: 2 } },
+          { key: "C", label: "クール・ミステリアスで、先が読めないタイプ", scores: { smart: 1, dark: 1 } }
+        ]
+      },
+      {
+        question: "Q3. 戦い方の好みは？",
+        choices: [
+          { key: "A", label: "拳や剣など、迫力ある力とスピードのぶつかり合い", scores: { power: 1, gap: 1 } },
+          { key: "B", label: "仲間と力を合わせるチーム戦・共闘", scores: { bond: 2 } },
+          { key: "C", label: "頭脳や作戦で相手を出し抜く駆け引き", scores: { smart: 2 } }
+        ]
+      },
+      {
+        question: "Q4. 物語の重さ・雰囲気は？",
+        choices: [
+          { key: "A", label: "明るく読みやすい王道のエンタメ感", scores: { gap: 1, power: 1 } },
+          { key: "B", label: "笑いもありつつ、ここぞという山場は熱がある", scores: { drama: 2, bond: 1 } },
+          { key: "C", label: "シリアス・スリルがあり、世界観に浸れる", scores: { dark: 2 } }
+        ]
+      },
+      {
+        question: "Q5. 読み終わったあとの気持ちは？",
+        choices: [
+          { key: "A", label: "「よし、頑張ろう！」という前向きな元気", scores: { power: 1, gap: 1 } },
+          { key: "B", label: "キャラへの愛着や「いい話だった」という感動", scores: { drama: 2, bond: 1 } },
+          { key: "C", label: "「次はどうなるんだろう？」という興奮と考察にワクワクする", scores: { dark: 1, smart: 1 } }
+        ]
+      }
+    ];
+
+    // 同点時の優先順位（Q3・Q4で色が出やすい軸をやや優先）
+    const TIE_BREAK_ORDER = ["power", "smart", "bond", "gap", "drama", "dark"];
+
+    let currentIndex = 0;
+    let answers = [];
+    let scores = createInitialScores();
+
+    const quizView = document.getElementById("quiz-view");
+    const resultView = document.getElementById("result-view");
+    const progressText = document.getElementById("progress-text");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressFill = document.getElementById("progress-fill");
+    const questionTitle = document.getElementById("question-title");
+    const choicesEl = document.getElementById("choices");
+    const resultTitle = document.getElementById("result-title");
+    const resultCopy = document.getElementById("result-copy");
+    const resultDirections = document.getElementById("result-directions");
+    const resultNote = document.getElementById("result-note");
+    const subTypeEl = document.getElementById("sub-type");
+    const retryBtn = document.getElementById("retry-btn");
+    const copyBtn = document.getElementById("copy-btn");
+
+    function createInitialScores() {
+      return {
+        power: 0,
+        smart: 0,
+        bond: 0,
+        gap: 0,
+        drama: 0,
+        dark: 0
+      };
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const percent = Math.round((currentIndex / QUESTIONS.length) * 100);
+
+      progressText.textContent = `Q${currentIndex + 1} / ${QUESTIONS.length}`;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+
+      questionTitle.textContent = q.question;
+      choicesEl.innerHTML = "";
+
+      q.choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-key">${choice.key}.</span>${choice.label}`;
+        btn.addEventListener("click", () => handleSelect(choice));
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function handleSelect(choice) {
+      answers.push(choice.key);
+
+      for (const [typeKey, value] of Object.entries(choice.scores)) {
+        scores[typeKey] += value;
+      }
+
+      currentIndex += 1;
+
+      if (currentIndex < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function getRankedTypes() {
+      return Object.keys(scores).sort((a, b) => {
+        if (scores[b] !== scores[a]) {
+          return scores[b] - scores[a];
+        }
+        return TIE_BREAK_ORDER.indexOf(a) - TIE_BREAK_ORDER.indexOf(b);
+      });
+    }
+
+    function showResult() {
+      progressFill.style.width = "100%";
+      progressPercent.textContent = "100%";
+
+      const ranked = getRankedTypes();
+      const topType = TYPES[ranked[0]];
+      const runnerUp = TYPES[ranked[1]];
+
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+
+      resultTitle.textContent = topType.name;
+      resultCopy.textContent = topType.copy;
+      resultNote.textContent = topType.note;
+
+      resultDirections.innerHTML = "";
+      topType.directions.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        resultDirections.appendChild(li);
+      });
+
+      subTypeEl.textContent = `次点タイプ：${runnerUp.name}（回答パターン：${answers.join(" - ")}）`;
+    }
+
+    function resetQuiz() {
+      currentIndex = 0;
+      answers = [];
+      scores = createInitialScores();
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    retryBtn.addEventListener("click", resetQuiz);
+
+    copyBtn.addEventListener("click", async () => {
+      const text = `【バトル漫画診断】私の結果は「${resultTitle.textContent}」でした！`;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "コピーしました！";
+        setTimeout(() => {
+          copyBtn.textContent = "結果をコピー";
+        }, 1500);
+      } catch {
+        alert(text);
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
