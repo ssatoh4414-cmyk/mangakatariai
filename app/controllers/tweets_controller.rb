@@ -13,25 +13,29 @@ class TweetsController < ApplicationController
   ].freeze
 
   before_action :set_manga, only: [:index, :new, :create]
+  before_action :set_topic, only: [:index, :new, :create]
 
   def index
-    @tweets = if @manga
-                Tweet.where(manga_slug: @manga[:slug]).includes(:user).order(created_at: :desc)
-              else
-                Tweet.includes(:user).order(created_at: :desc)
-              end
+    scope = Tweet.includes(:user).order(created_at: :desc)
+    scope = scope.where(manga_slug: @manga[:slug]) if @manga
+    scope = scope.where(topic: @topic) if @topic.present?
+    @tweets = scope
   end
 
   def new
-    @tweet = Tweet.new(manga_slug: @manga&.dig(:slug))
+    @tweet = Tweet.new(
+      manga_slug: @manga&.dig(:slug),
+      topic: @topic
+    )
   end
 
   def create
     @tweet = current_user.tweets.build(tweet_params)
     @tweet.manga_slug = @manga[:slug] if @manga
+    @tweet.topic = @topic if @topic.present?
 
     if @tweet.save
-      redirect_to (@manga ? manga_tweets_path(@manga[:slug]) : tweets_path)
+      redirect_to target_tweets_path
     else
       render :new, status: :unprocessable_entity
     end
@@ -45,7 +49,19 @@ class TweetsController < ApplicationController
     @manga = MANGA_LIST.find { |m| m[:slug] == params[:manga_id] }
   end
 
+  def set_topic
+    @topic = params[:topic].presence || params.dig(:tweet, :topic).presence
+  end
+
+  def target_tweets_path
+    if @manga
+      manga_tweets_path(@manga[:slug], topic: @topic)
+    else
+      tweets_path
+    end
+  end
+
   def tweet_params
-    params.require(:tweet).permit(:body, :manga_slug)
+    params.require(:tweet).permit(:body, :manga_slug, :topic)
   end
 end

@@ -2,7 +2,7 @@
 
 <div class="manga-grid">
   <% @mangas.each do |manga| %>
-    <%= link_to manga_tweets_path(manga[:slug]), class: "manga-card" do %>
+    <%= link_to manga_path(manga[:slug]), class: "manga-card" do %>
       <span class="manga-card-title"><%= manga[:title] %></span>
       <span class="manga-card-arrow" aria-hidden="true">→</span>
     <% end %>
