@@ -1,7 +1,6 @@
 <%= stylesheet_link_tag 'index', :media => "all" %>
 
 <div class="talk-page">
-  <p><%= link_to "語れる漫画一覧へ", mangas_path %></p>
 
   <% if @manga %>
     <p><%= link_to "編・考察一覧へ戻る", manga_path(@manga[:slug]) %></p>
