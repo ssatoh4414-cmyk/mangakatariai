@@ -13,7 +13,7 @@
   <body>
   <header>
    <div class="header-list">
-    <%= link_to "激闘の後に", root_path, class: "site-logo" %>
+    <%= link_to "激闘の後に バトル漫画専用の語り合いサイト", root_path, class: "site-logo" %>
     <ul>
      <% if user_signed_in? %>
       <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>

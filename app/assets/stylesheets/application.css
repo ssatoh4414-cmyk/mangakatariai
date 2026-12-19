@@ -522,3 +522,29 @@ h1 {
 .tweet-actions form {
   margin: 0;
 }
+
+.site-header {
+  width: 100%;
+  border-bottom: 1px solid #e5e5e5;
+  background: #fff;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+.site-logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #111;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.site-logo:hover {
+  opacity: 0.75;
+}
