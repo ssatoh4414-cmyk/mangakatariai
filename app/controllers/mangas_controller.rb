@@ -1,4 +1,20 @@
 class MangasController < ApplicationController
+  MANGA_DETAILS = {
+    "world-trigger" => {
+      title: "ワールドトリガー",
+      author: "葦原大介",
+      start_year: "2013年",
+      topics: [
+        { slug: "arc-1", label: "〇〇編" },
+        { slug: "arc-2", label: "〇〇編" },
+        { slug: "arc-3", label: "〇〇編" },
+        { slug: "arc-4", label: "〇〇編" },
+        { slug: "考察", label: "考察" }
+      ]
+    }
+    # 他の作品も同様に slug => { ... } で追加
+  }.freeze
+
   def index
     @mangas = [
       { slug: "world-trigger", title: "ワールドトリガー" },
@@ -12,5 +28,24 @@ class MangasController < ApplicationController
       { slug: "kimetsu-no-yaiba", title: "鬼滅の刃" },
       { slug: "kagurabachi", title: "カグラバチ" }
     ]
+  end
+
+  def show
+    @slug = params[:id]
+    @manga = MANGA_DETAILS.fetch(@slug) do
+      index_item = index.find { |m| m[:slug] == @slug }
+      {
+        title: index_item ? index_item[:title] : @slug,
+        author: "作者名",
+        start_year: "連載開始年",
+        topics: [
+          { slug: "arc-1", label: "〇〇編" },
+          { slug: "arc-2", label: "〇〇編" },
+          { slug: "arc-3", label: "〇〇編" },
+          { slug: "arc-4", label: "〇〇編" },
+          { slug: "考察", label: "考察" }
+        ]
+      }
+    end
   end
 end

@@ -1,0 +1,63 @@
+<div class="manga-detail">
+  <div class="manga-title-box">
+    <h1><%= @manga[:title] %></h1>
+  </div>
+
+  <div class="manga-meta">
+    <span><%= @manga[:author] %></span>
+    <span><%= @manga[:start_year] %></span>
+  </div>
+
+  <div class="manga-topics-grid">
+    <% @manga[:topics].each do |topic| %>
+      <%= link_to manga_tweets_path(@slug, topic: topic[:slug]), class: "topic-card" do %>
+        <span><%= topic[:label] %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<style>
+  .manga-detail {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+  .manga-title-box {
+    display: inline-block;
+    min-width: 420px;
+    padding: 18px 48px;
+    border: 1px solid #4deeea;
+    text-align: center;
+  }
+  .manga-title-box h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+  }
+  .manga-meta {
+    display: flex;
+    gap: 48px;
+    margin: 18px 0 40px;
+    font-size: 20px;
+  }
+  .manga-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 48px;
+  }
+  .topic-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 82px;
+    border: 1px solid #555;
+    background: linear-gradient(90deg, #ffffff 0%, #9e9e9e 100%);
+    color: #111;
+    text-decoration: none;
+    font-size: 22px;
+  }
+  .topic-card:hover {
+    opacity: 0.9;
+  }
+</style>
