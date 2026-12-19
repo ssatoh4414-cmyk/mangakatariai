@@ -11,12 +11,11 @@ class MangasController < ApplicationController
         { slug: "閉鎖環境試験編", label: "閉鎖環境試験編" },
         { slug: "考察", label: "考察" }
       ]
-    }
-    MANGA_DETAILS = {
+    },
     "hunter-x-hunter" => {
       title: "HUNTER×HUNTER",
       author: "冨樫義博",
-      start_year: "2013年",
+      start_year: "1998年",
       topics: [
         { slug: "ハンター試験編", label: "ハンター試験編" },
         { slug: "ヨークシンシティ編", label: "ヨークシンシティ編" },
