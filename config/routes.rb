@@ -26,3 +26,13 @@ Rails.application.routes.draw do
 
   resources :tweets
 end
+
+Rails.application.routes.draw do
+  get "about", to: "pages#about", as: :about
+
+  resources :mangas, only: [:index, :show] do
+    resources :tweets, only: [:index, :new, :create]
+  end
+
+  resources :tweets
+end
