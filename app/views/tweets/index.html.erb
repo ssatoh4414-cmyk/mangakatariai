@@ -108,3 +108,33 @@
     margin-top: 12px;
   }
 </style>
+
+<% else %>
+        <h1>投稿一覧</h1>
+        <div class="nav-links">
+          <%= link_to "新規投稿", new_tweet_path %>
+          <%= link_to "サイト説明", about_path %>
+          <% if user_signed_in? %>
+            <%= link_to "マイページへ", user_path(current_user.id) %>
+            <%= link_to "おすすめバトル漫画診断はこちら", perfumes_path %>
+          <% end %>
+        </div>
+
+        <div class="manga-quick-links">
+          <span class="manga-quick-label">語れる漫画：</span>
+          <% (@mangas || TweetsController::MANGA_LIST).each_with_index do |manga, i| %>
+            <%= link_to manga[:title], manga_path(manga[:slug]) %>
+            <%= " → " if i < (@mangas || TweetsController::MANGA_LIST).size - 1 %>
+          <% end %>
+        </div>
+      <% end %>
+
+.manga-quick-links {
+        margin-top: 16px;
+        line-height: 1.8;
+        font-size: 16px;
+      }
+      .manga-quick-label {
+        font-weight: 600;
+        margin-right: 4px;
+      }

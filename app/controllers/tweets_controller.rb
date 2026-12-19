@@ -65,3 +65,17 @@ class TweetsController < ApplicationController
     params.require(:tweet).permit(:body, :manga_slug, :topic)
   end
 end
+
+def index
+    @mangas = MANGA_LIST
+
+    if @manga
+      scope = Tweet.includes(:user).order(created_at: :asc)
+      scope = scope.where(manga_slug: @manga[:slug])
+      scope = scope.where(topic: @topic) if @topic.present?
+      @tweets = scope
+    else
+      @tweets = Tweet.none
+    end
+    @new_tweet = Tweet.new(manga_slug: @manga&.dig(:slug), topic: @topic)
+  end
