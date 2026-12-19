@@ -5,10 +5,10 @@ class MangasController < ApplicationController
       author: "葦原大介",
       start_year: "2013年",
       topics: [
-        { slug: "arc-1", label: "〇〇編" },
-        { slug: "arc-2", label: "〇〇編" },
-        { slug: "arc-3", label: "〇〇編" },
-        { slug: "arc-4", label: "〇〇編" },
+        { slug: "arc-1", label: "大規模侵攻編以前" },
+        { slug: "arc-2", label: "大規模侵攻編" },
+        { slug: "arc-3", label: "B級ランク戦編" },
+        { slug: "arc-4", label: "閉鎖環境試験編" },
         { slug: "考察", label: "考察" }
       ]
     }

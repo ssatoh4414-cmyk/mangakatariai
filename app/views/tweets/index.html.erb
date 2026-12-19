@@ -2,20 +2,25 @@
 
 <%= link_to "語れる漫画一覧へ", mangas_path %>
 
-<h1>投稿一覧</h1>
-
-<div class="nav-links">
-  <%= link_to "新規投稿", new_tweet_path %>
-  <% if user_signed_in? %>
-    <%= link_to "マイページへ", user_path(current_user.id) %>
-    <%= link_to "おすすめバトル漫画診断はこちら", perfumes_path %>
-  <% end %>
-</div>
+<% if @manga %>
+  <p><%= link_to "編・考察一覧へ戻る", manga_path(@manga[:slug]) %></p>
+  <h1><%= @manga[:title] %><%= " - #{@topic}" if @topic.present? %></h1>
+  <p><%= link_to "この作品で新規投稿", new_manga_tweet_path(@manga[:slug], topic: @topic) %></p>
+<% else %>
+  <h1>投稿一覧</h1>
+  <div class="nav-links">
+    <%= link_to "新規投稿", new_tweet_path %>
+    <% if user_signed_in? %>
+      <%= link_to "マイページへ", user_path(current_user.id) %>
+      <%= link_to "おすすめバトル漫画診断はこちら", perfumes_path %>
+    <% end %>
+  </div>
+<% end %>
 
 <% @tweets.each do |tweet| %>
   <div class="tweet-card">
     <p class="tweet-body"><%= tweet.body %></p>
-    <p class="tweet-author">投稿者：<%= tweet.user.email %></p>
+    <p class="tweet-author">投稿者：<%= tweet.user&.email %></p>
 
     <div class="tweet-actions">
       <%= link_to "詳細", tweet_path(tweet) %>
@@ -24,33 +29,5 @@
           method: :delete,
           data: { turbo_confirm: "本当に削除しますか？" } %>
     </div>
-  </div>
-<% end %>
-
-<% if @manga %>
-  <%= link_to "この作品で新規投稿", new_manga_tweet_path(@manga[:slug]) %>
-<% else %>
-  <%= link_to "新規投稿", new_tweet_path %>
-<% end %>
-
-<% if @manga %>
-  <p><%= link_to "編・考察一覧へ戻る", manga_path(@manga[:slug]) %></p>
-  <h1><%= @manga[:title] %><%= " - #{@topic}" if @topic.present? %></h1>
-<% else %>
-  <h1>投稿一覧</h1>
-<% end %>
-
-<p>
-  <% if @manga %>
-    <%= link_to "この作品で新規投稿", new_manga_tweet_path(@manga[:slug], topic: @topic) %>
-  <% else %>
-    <%= link_to "新規投稿", new_tweet_path %>
-  <% end %>
-</p>
-
-<% @tweets.each do |tweet| %>
-  <div class="tweet-card">
-    <p><%= tweet.body %></p>
-    <p>投稿者：<%= tweet.user&.email %></p>
   </div>
 <% end %>
