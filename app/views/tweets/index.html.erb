@@ -1,33 +1,120 @@
 <%= stylesheet_link_tag 'index', :media => "all" %>
 
-<%= link_to "語れる漫画一覧へ", mangas_path %>
+<div class="talk-page">
+  <p><%= link_to "語れる漫画一覧へ", mangas_path %></p>
 
-<% if @manga %>
-  <p><%= link_to "編・考察一覧へ戻る", manga_path(@manga[:slug]) %></p>
-  <h1><%= @manga[:title] %><%= " - #{@topic}" if @topic.present? %></h1>
-  <p><%= link_to "この作品で新規投稿", new_manga_tweet_path(@manga[:slug], topic: @topic) %></p>
-<% else %>
-  <h1>投稿一覧</h1>
-  <div class="nav-links">
-    <%= link_to "新規投稿", new_tweet_path %>
-    <% if user_signed_in? %>
-      <%= link_to "マイページへ", user_path(current_user.id) %>
-      <%= link_to "おすすめバトル漫画診断はこちら", perfumes_path %>
-    <% end %>
-  </div>
-<% end %>
+  <% if @manga %>
+    <p><%= link_to "編・考察一覧へ戻る", manga_path(@manga[:slug]) %></p>
+    <h1><%= @manga[:title] %><%= " - #{@topic}" if @topic.present? %></h1>
 
-<% @tweets.each do |tweet| %>
-  <div class="tweet-card">
-    <p class="tweet-body"><%= tweet.body %></p>
-    <p class="tweet-author">投稿者：<%= tweet.user&.email %></p>
-
-    <div class="tweet-actions">
-      <%= link_to "詳細", tweet_path(tweet) %>
-      <%= link_to "編集", edit_tweet_path(tweet) %>
-      <%= button_to "削除", tweet_path(tweet),
-          method: :delete,
-          data: { turbo_confirm: "本当に削除しますか？" } %>
+    <div class="talk-thread-box">
+      <% if @tweets.any? %>
+        <% @tweets.each do |tweet| %>
+          <div class="talk-comment">
+            <div class="talk-username">
+              <%= tweet.user&.try(:name).presence || tweet.user&.email&.split("@")&.first || "ゲスト" %>
+            </div>
+            <div class="talk-body">
+              <%= simple_format(h(tweet.body)) %>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="talk-empty">まだコメントはありません。最初の感想を投稿してみましょう。</p>
+      <% end %>
     </div>
-  </div>
-<% end %>
+
+    <div class="talk-form-box">
+      <h3>コメントを投稿する</h3>
+      <%= form_with model: (@new_tweet || Tweet.new),
+                    url: manga_tweets_path(@manga[:slug], topic: @topic),
+                    local: true do |f| %>
+        <%= f.hidden_field :manga_slug, value: @manga[:slug] %>
+        <%= f.hidden_field :topic, value: @topic %>
+
+        <div>
+          <%= f.text_area :body, rows: 4, placeholder: "この編・考察について語り合いましょう", required: true %>
+        </div>
+
+        <div class="talk-submit">
+          <%= f.submit "投稿する" %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <h1>投稿一覧</h1>
+    <div class="nav-links">
+      <%= link_to "新規投稿", new_tweet_path %>
+      <% if user_signed_in? %>
+        <%= link_to "マイページへ", user_path(current_user.id) %>
+        <%= link_to "おすすめバトル漫画診断はこちら", perfumes_path %>
+      <% end %>
+    </div>
+
+    <% @tweets.each do |tweet| %>
+      <div class="tweet-card">
+        <p class="tweet-body"><%= tweet.body %></p>
+        <p class="tweet-author">投稿者：<%= tweet.user&.email || "ゲスト" %></p>
+
+        <div class="tweet-actions">
+          <%= link_to "詳細", tweet_path(tweet) %>
+          <%= link_to "編集", edit_tweet_path(tweet) %>
+          <%= button_to "削除", tweet_path(tweet),
+              method: :delete,
+              data: { turbo_confirm: "本当に削除しますか？" } %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<style>
+  .talk-page {
+    max-width: 960px;
+    padding: 0 8px;
+  }
+  .talk-thread-box {
+    border: 1px solid #333;
+    padding: 28px 36px;
+    min-height: 260px;
+    background: #fff;
+    margin-top: 20px;
+  }
+  .talk-comment {
+    margin-bottom: 24px;
+  }
+  .talk-comment:last-child {
+    margin-bottom: 0;
+  }
+  .talk-username {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .talk-body {
+    padding-left: 36px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .talk-body p {
+    margin: 0;
+  }
+  .talk-empty {
+    color: #666;
+    margin: 0;
+  }
+  .talk-form-box {
+    margin-top: 24px;
+    border: 1px solid #ccc;
+    padding: 20px;
+    background: #fafafa;
+  }
+  .talk-form-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 16px;
+  }
+  .talk-submit {
+    margin-top: 12px;
+  }
+</style>

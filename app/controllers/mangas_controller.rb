@@ -5,10 +5,10 @@ class MangasController < ApplicationController
       author: "葦原大介",
       start_year: "2013年",
       topics: [
-        { slug: "大規模侵攻編以前", label: "大規模侵攻編以前" },
+        { slug: "出会い・黒トリガー争奪戦・ボーダー入隊", label: "出会い・黒トリガー争奪戦・ボーダー入隊" },
         { slug: "大規模侵攻編", label: "大規模侵攻編" },
         { slug: "B級ランク戦編", label: "B級ランク戦編" },
-        { slug: "閉鎖環境試験編", label: "閉鎖環境試験編" },
+        { slug: "遠征選抜試験編", label: "遠征選抜試験編" },
         { slug: "考察", label: "考察" }
       ]
     },
@@ -20,9 +20,9 @@ class MangasController < ApplicationController
         { slug: "ハンター試験編", label: "ハンター試験編" },
         { slug: "ヨークシンシティ編", label: "ヨークシンシティ編" },
         { slug: "グリードアイランド編", label: "グリードアイランド編" },
-        { slug: "キメラアント編", label: "キメラアント編" },
+        { slug: "キメラ=アント編", label: "キメラ=アント編" },
         { slug: "会長選挙編", label: "会長選挙編" },
-        { slug: "王位継承戦編", label: "王位継承戦編" },
+        { slug: "暗黒大陸・王位継承戦編", label: "暗黒大陸・王位継承戦編" },
         { slug: "考察", label: "考察" }
       ]
     }
