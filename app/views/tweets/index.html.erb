@@ -52,23 +52,6 @@
       <% end %>
     </div>
 
-    <% @tweets.each do |tweet| %>
-      <div class="tweet-card">
-        <p class="tweet-body"><%= tweet.body %></p>
-        <p class="tweet-author">投稿者：<%= tweet.user&.email || "ゲスト" %></p>
-
-        <div class="tweet-actions">
-          <%= link_to "詳細", tweet_path(tweet) %>
-          <%= link_to "編集", edit_tweet_path(tweet) %>
-          <%= button_to "削除", tweet_path(tweet),
-              method: :delete,
-              data: { turbo_confirm: "本当に削除しますか？" } %>
-        </div>
-      </div>
-    <% end %>
-  <% end %>
-</div>
-
 <style>
   .talk-page {
     max-width: 960px;
