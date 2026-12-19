@@ -1,3 +1,10 @@
+class UsersController < ApplicationController
+  def show
+    @user = User.find(params[:id])
+    @tweets = @user.tweets.order(created_at: :desc)
+  end
+end
+
 <h1>マイページ</h1>
 
 <p>名前：<%= @user.name %></p>
@@ -10,10 +17,30 @@
 
 <h2>投稿一覧</h2>
 
-<% @user.tweets.each do |t| %>
-  <div>
-    <p><%= t.body %></p>
-  </div>
-<% end %>
+<% if @tweets.any? %>
+  <% @tweets.each do |tweet| %>
+    <div class="tweet-card">
+      <% if tweet.manga_slug.present? || tweet.topic.present? %>
+        <p class="tweet-meta">
+          <%= tweet.manga_slug %>
+          <%= " / #{tweet.topic}" if tweet.topic.present? %>
+        </p>
+      <% end %>
 
-<%= link_to "投稿一覧に戻る", tweets_path %>
+      <p class="tweet-body"><%= simple_format(h(tweet.body)) %></p>
+      <p class="tweet-date"><%= l(tweet.created_at, format: :short) rescue tweet.created_at.strftime("%Y-%m-%d %H:%M") %></p>
+
+      <div class="tweet-actions">
+        <%= link_to "詳細", tweet_path(tweet) %>
+        <% if current_user == @user %>
+          <%= link_to "編集", edit_tweet_path(tweet) %>
+          <%= button_to "削除", tweet_path(tweet),
+              method: :delete,
+              data: { turbo_confirm: "本当に削除しますか？" } %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p>まだ投稿はありません。</p>
+<% end %>
